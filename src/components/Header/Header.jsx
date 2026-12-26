@@ -1,7 +1,7 @@
 // File: src/components/Header/Header.jsx
 import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router";
-import Container from "../container/Container";
+import Container from "../Container/Container";
 import Logo from "../Logo";
 import LogoutBtn from "./LogoutBtn";
 
