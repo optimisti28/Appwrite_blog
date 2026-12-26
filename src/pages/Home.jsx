@@ -1,0 +1,41 @@
+// File: src/pages/Home.jsx
+import { useEffect, useState } from "react";
+import appwriteService from "../appwrite/config";
+import { Container, PostCard } from "../components";
+
+function Home() {
+    const [posts, setPosts] = useState([]);   // empty until Appwrite replies
+
+    useEffect(() => {
+        // no query given, so only active posts come
+        appwriteService.getPosts().then((res) => {
+            if (res) setPosts(res.documents);
+        });
+    }, []);                                   // run once
+
+    if (posts.length === 0) {
+        return (
+            <div className="w-full py-8 mt-4 text-center">
+                <Container>
+                    <h1 className="text-2xl font-bold">Login to read posts</h1>
+                </Container>
+            </div>
+        );
+    }
+
+    return (
+        <div className="w-full py-8">
+            <Container>
+                <div className="flex flex-wrap">
+                    {posts.map((post) => (
+                        <div key={post.$id} className="p-2 w-1/4">
+                            <PostCard {...post} />
+                        </div>
+                    ))}
+                </div>
+            </Container>
+        </div>
+    );
+}
+
+export default Home;
